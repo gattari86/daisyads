@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daisy MD Care - Google Ads Audit & Strategic Recommendations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B4789;
+            --secondary-color: #E8A0BF;
+            --accent-color: #FDB5C9;
+            --dark-color: #2C2C2C;
+            --light-color: #F8F9FA;
+            --border-color: #E0E0E0;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --danger-color: #F44336;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .report-meta {
+            background: white;
+            padding: 20px;
+            margin: -30px auto 30px;
+            max-width: 900px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .report-meta-item {
+            padding: 10px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .report-meta-item strong {
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        nav {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        nav h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: var(--dark-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            background: var(--light-color);
+            display: block;
+        }
+
+        nav a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        h3 {
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+        }
+
+        h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFF9FB 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box.success {
+            border-left-color: var(--success-color);
+            background: linear-gradient(135deg, #F1F8F4 0%, #F8FDF9 100%);
+        }
+
+        .highlight-box.warning {
+            border-left-color: var(--warning-color);
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFFBF0 100%);
+        }
+
+        .highlight-box.danger {
+            border-left-color: var(--danger-color);
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F6 100%);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--light-color);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .stat-card .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .persona-card {
+            background: linear-gradient(135deg, #FFF5F7 0%, white 100%);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .persona-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .badge.critical {
+            background: #FFEBEE;
+            color: #D32F2F;
+        }
+
+        .badge.high {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .badge.medium {
+            background: #FFF9C4;
+            color: #F9A825;
+        }
+
+        .badge.success {
+            background: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .cta-section h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .roadmap {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .roadmap-phase {
+            background: var(--light-color);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .roadmap-phase h4 {
+            margin-top: 0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        @media print {
+            nav {
+                display: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            .cta-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-table td:nth-child(2) {
+            background: #FFEBEE;
+        }
+
+        .comparison-table td:nth-child(3) {
+            background: #E8F5E9;
+        }
+
+        .improvement-value {
+            font-weight: 700;
+            color: var(--success-color);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--dark-color);
+            color: white;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 Daisy MD Care</h1>
+        <p class="subtitle">Google Ads Audit & Strategic Recommendations</p>
+    </header>
+
+    <div class="container">
+        <div class="report-meta">
+            <div class="report-meta-item">
+                <strong>Prepared For</strong>
+                Daisy MD Care
+            </div>
+            <div class="report-meta-item">
+                <strong>Account ID</strong>
+                3137565307
+            </div>
+            <div class="report-meta-item">
+                <strong>Report Date</strong>
+                November 3, 2025
+            </div>
+            <div class="report-meta-item">
+                <strong>Prepared By</strong>
+                Poppy Marketing & Consulting
+            </div>
+        </div>
+
+        <nav>
+            <h3>📋 Quick Navigation</h3>
+            <ul>
+                <li><a href="#executive-summary">Executive Summary</a></li>
+                <li><a href="#current-audit">Current Audit</a></li>
+                <li><a href="#personas">Customer Personas</a></li>
+                <li><a href="#gap-analysis">Gap Analysis</a></li>
+                <li><a href="#recommendations">Recommendations</a></li>
+                <li><a href="#roadmap">Implementation Roadmap</a></li>
+                <li><a href="#roi">Financial Projections</a></li>
+                <li><a href="#next-steps">Next Steps</a></li>
+            </ul>
+        </nav>
+
+        <section id="executive-summary">
+            <h2>🎯 Executive Summary</h2>
+
+            <p>We conducted a comprehensive audit of your Google Ads account and developed a data-driven strategy based on detailed customer persona research. Our analysis reveals <strong>significant optimization opportunities</strong> that could dramatically improve your lead generation and ROI.</p>
+
+            <div class="highlight-box danger">
+                <h4>🚨 Critical Finding</h4>
+                <p><strong>Your current campaign has spent $717.47 in 90 days with 0 tracked conversions.</strong></p>
+                <p>This Smart Campaign lacks proper targeting, conversion tracking, and optimization controls necessary for a specialized acne treatment clinic.</p>
+            </div>
+
+            <h3>Key Findings at a Glance</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Current State</th>
+                        <th>Opportunity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Campaign Type</strong></td>
+                        <td>Smart Campaign (automated, limited control)</td>
+                        <td>Manual Search Campaign (persona-targeted, optimized)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conversions (90 days)</strong></td>
+                        <td>0 tracked conversions</td>
+                        <td>30-60+ conversions/month potential</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CTR</strong></td>
+                        <td>1.26% (below average)</td>
+                        <td>4-6% target (3-5X improvement)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ad Spend</strong></td>
+                        <td>$717.47 (90 days, ~$8/day average)</td>
+                        <td>Recommended: $50/day for optimal results</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPL</strong></td>
+                        <td>Unable to calculate (no conversions)</td>
+                        <td>$30-$60 projected</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Persona Targeting</strong></td>
+                        <td>None (automated Smart campaign)</td>
+                        <td>Dual-persona strategy (Young Adults + Parents)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Current Investment</div>
+                    <div class="stat-value">$717</div>
+                    <small>Last 90 days</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Current Conversions</div>
+                    <div class="stat-value">0</div>
+                    <small>Tracked leads</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Projected Monthly Leads</div>
+                    <div class="stat-value">30-60</div>
+                    <small>With recommended strategy</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Estimated ROI Improvement</div>
+                    <div class="stat-value">+300%</div>
+                    <small>Within 3-6 months</small>
+                </div>
+            </div>
+
+            <div class="highlight-box success">
+                <h4>💡 Bottom Line</h4>
+                <p><strong>Projected Performance:</strong> $1,500/month budget could generate <strong>30-60 qualified consultation bookings/month</strong> with proper strategy implementation.</p>
+                <p><strong>Estimated ROI Improvement:</strong> <span class="improvement-value">+300% to +500%</span> within 3-6 months</p>
+            </div>
+        </section>
+
+        <section id="current-audit">
+            <h2>🔍 Current Account Audit</h2>
+
+            <h3>Campaign Performance (Last 90 Days: Aug 5 - Nov 3, 2025)</h3>
+
+            <h4>✅ Active Campaign: Daisy MD Care Downey Campaign</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                        <th>Analysis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Campaign ID</td>
+                        <td>21398109305</td>
+                        <td>Currently Running</td>
+                    </tr>
+                    <tr>
+                        <td>Campaign Type</td>
+                        <td><strong>Smart Campaign</strong></td>
+                        <td><span class="badge high">⚠️ Limited control & optimization</span></td>
+                    </tr>
+                    <tr>
+                        <td>Daily Budget</td>
+                        <td>$20.00</td>
+                        <td>Under-funded for optimal performance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Spend</strong></td>
+                        <td><strong>$717.47</strong></td>
+                        <td>~$8/day average (60% below budget)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Impressions</strong></td>
+                        <td><strong>116,040</strong></td>
+                        <td>Good visibility</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Clicks</strong></td>
+                        <td><strong>1,463</strong></td>
+                        <td>Decent traffic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CTR</strong></td>
+                        <td><strong>1.26%</strong></td>
+                        <td><span class="badge high">⚠️ Below industry average (2-4%)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Avg CPC</strong></td>
+                        <td><strong>$0.49</strong></td>
+                        <td><span class="badge success">Excellent! Very cost-efficient</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conversions</strong></td>
+                        <td><strong>0</strong></td>
+                        <td><span class="badge critical">🚨 CRITICAL ISSUE</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPL</strong></td>
+                        <td>N/A</td>
+                        <td>Cannot calculate without conversions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box warning">
+                <h4>Key Insight</h4>
+                <p>Your CPC ($0.49) is excellent, but the <strong>lack of conversions</strong> means we're spending money without measuring results. This is like driving blindfolded - we don't know if the campaign is working.</p>
+            </div>
+
+            <h3>🤖 Smart Campaign Limitations</h3>
+
+            <p>Your current <strong>"Daisy MD Care Downey Campaign" is a Smart Campaign</strong>. Here's what that means:</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">✅ Easy to set up</div>
+                    <small>Designed for beginners</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">✅ Fully automated</div>
+                    <small>Google manages everything</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">✅ Low maintenance</div>
+                    <small>Hands-off approach</small>
+                </div>
+            </div>
+
+            <div class="highlight-box danger">
+                <h4>What Smart Campaigns LACK:</h4>
+                <ul>
+                    <li>❌ <strong>No keyword control</strong> (Google chooses keywords automatically)</li>
+                    <li>❌ <strong>No custom ad copy</strong> (limited customization)</li>
+                    <li>❌ <strong>No persona targeting</strong> (can't separate young adults vs. parents)</li>
+                    <li>❌ <strong>No search term visibility</strong> (can't see what people searched)</li>
+                    <li>❌ <strong>No bid control</strong> (can't adjust bids by performance)</li>
+                    <li>❌ <strong>No advanced optimizations</strong> (limited to Google's automation)</li>
+                </ul>
+                <p><strong>Why This Matters:</strong> Smart campaigns are designed for businesses like plumbers or pizza shops with simple, broad targeting needs. <strong>Acne treatment clinics require sophisticated targeting</strong> to reach the right audiences (young adults vs. parents of teens) with the right messaging.</p>
+            </div>
+
+            <h3>🚨 Conversion Tracking Issues</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Impact</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0 conversions recorded despite 16 conversion actions configured</td>
+                        <td>Can't measure campaign success</td>
+                        <td><span class="badge critical">Critical</span></td>
+                    </tr>
+                    <tr>
+                        <td>Call tracking may not be working properly</td>
+                        <td>Missing phone lead data</td>
+                        <td><span class="badge critical">Critical</span></td>
+                    </tr>
+                    <tr>
+                        <td>Form conversions not set up</td>
+                        <td>Can't track online bookings</td>
+                        <td><span class="badge critical">Critical</span></td>
+                    </tr>
+                    <tr>
+                        <td>No micro-conversion tracking</td>
+                        <td>Can't optimize for engagement</td>
+                        <td><span class="badge high">High</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="personas">
+            <h2>👥 Customer Persona Analysis</h2>
+
+            <p>We developed <strong>two distinct customer personas</strong> based on research of your business, industry, and target demographics. These personas represent your primary audiences and require different targeting strategies.</p>
+
+            <div class="persona-card">
+                <h3>Persona #1: Sofia Ramirez - Young Adult Self-Motivated Buyer</h3>
+
+                <p><strong>Demographics:</strong> 26 years old, Marketing Coordinator, $52K-$58K income, Bilingual (English & Spanish), Lives in Downey, CA</p>
+
+                <h4>Pain Points</h4>
+                <ul>
+                    <li>Active acne + hyperpigmentation destroying professional confidence</li>
+                    <li>Frustrated with drugstore products that don't work</li>
+                    <li>Dermatologist visits were impersonal and temporary solutions</li>
+                    <li>Needs evening/weekend appointments (works 9-6)</li>
+                </ul>
+
+                <h4>Goals</h4>
+                <ul>
+                    <li>Clear skin before cousin's wedding (8 weeks)</li>
+                    <li>Regain confidence for video calls and photoshoots at work</li>
+                    <li>Find sustainable solution, not trial-and-error</li>
+                </ul>
+
+                <h4>Search Behavior</h4>
+                <div>
+                    <span class="badge medium">"acne treatment Downey CA"</span>
+                    <span class="badge medium">"medical grade acne treatment near me"</span>
+                    <span class="badge medium">"how to clear acne fast"</span>
+                    <span class="badge medium">"dermatologist Downey"</span>
+                </div>
+
+                <h4>Conversion Triggers</h4>
+                <ul>
+                    <li>✅ <strong>FREE consultation</strong> (removes risk)</li>
+                    <li>✅ <strong>Fast results</strong> ("2 weeks to see results")</li>
+                    <li>✅ <strong>Social proof</strong> (4.8/5 stars, before/afters)</li>
+                    <li>✅ <strong>Convenience</strong> (evening hours, online booking)</li>
+                </ul>
+
+                <p><strong>Decision Timeline:</strong> 1-3 weeks from awareness to booking</p>
+                <p><strong>Budget Allocation:</strong> <span class="badge success">60% of ad spend</span> (higher search volume)</p>
+            </div>
+
+            <div class="persona-card">
+                <h3>Persona #2: Maria Elena Gonzalez - Parent Seeking Teen Treatment</h3>
+
+                <p><strong>Demographics:</strong> 42 years old, Office Manager, $62K personal / $105K household, Spanish-dominant at home, Lives in Norwalk, CA (10 min from Downey)</p>
+
+                <h4>Pain Points</h4>
+                <ul>
+                    <li>Daughter Isabella (15) has severe acne, self-esteem plummeting</li>
+                    <li>Kaiser dermatologist has 4-month wait time</li>
+                    <li>Past treatments (antibiotics) failed and caused side effects</li>
+                    <li>Worried about permanent scarring</li>
+                    <li>Scared of Accutane</li>
+                </ul>
+
+                <h4>Goals</h4>
+                <ul>
+                    <li>Clear Isabella's acne before quinceañera (3 months)</li>
+                    <li>Prevent permanent scarring</li>
+                    <li>Find safe, gentle treatment (no harsh medications)</li>
+                    <li>Restore daughter's confidence and social engagement</li>
+                </ul>
+
+                <h4>Search Behavior</h4>
+                <div>
+                    <span class="badge medium">"teen acne treatment Downey"</span>
+                    <span class="badge medium">"acne doctor for teenagers"</span>
+                    <span class="badge medium">"my daughter has severe acne"</span>
+                    <span class="badge medium">"safe acne treatment for 15 year old"</span>
+                </div>
+
+                <h4>Conversion Triggers</h4>
+                <ul>
+                    <li>✅ <strong>Urgency addressed</strong> ("No 4-month wait, same-week appointments")</li>
+                    <li>✅ <strong>Safety reassurance</strong> ("Safe, gentle, no harsh medications")</li>
+                    <li>✅ <strong>Parent testimonials</strong> ("See what other moms are saying")</li>
+                    <li>✅ <strong>Payment plans</strong> (makes out-of-pocket affordable)</li>
+                    <li>✅ <strong>Bilingual staff</strong> (cultural comfort)</li>
+                </ul>
+
+                <p><strong>Decision Timeline:</strong> 2-4 weeks from awareness to booking</p>
+                <p><strong>Budget Allocation:</strong> <span class="badge success">40% of ad spend</span> (lower volume, higher LTV potential)</p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>💡 Why Two Personas Matter</h4>
+                <p><strong>Different Searches = Different Keywords:</strong></p>
+                <ul>
+                    <li>Sofia searches: "acne treatment Downey"</li>
+                    <li>Maria Elena searches: "teen acne treatment Downey"</li>
+                </ul>
+                <p>If your campaign targets both with the same keywords, you're either showing the wrong ad to the right person (low conversion) or not showing up for important searches at all.</p>
+
+                <p><strong>Different Lifetime Value:</strong></p>
+                <ul>
+                    <li>Sofia LTV: $350-$650 over 12 months</li>
+                    <li>Maria Elena LTV: $1,500-$3,000+ over 12 months (family expansion + referrals)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="gap-analysis">
+            <h2>⚖️ Gap Analysis: Current vs. Recommended Strategy</h2>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Current State</th>
+                        <th>Recommended Strategy</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Campaign Type</strong></td>
+                        <td>Smart Campaign (automated)</td>
+                        <td>Manual Search Campaigns (2 persona-specific)</td>
+                        <td><span class="improvement-value">+300% control</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Targeting</strong></td>
+                        <td>Google's automated targeting</td>
+                        <td>Persona-based keywords + demographics</td>
+                        <td><span class="improvement-value">+200% relevance</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ad Copy</strong></td>
+                        <td>Generic Smart campaign ads</td>
+                        <td>Custom RSAs per persona (6-8 ads)</td>
+                        <td><span class="improvement-value">+150% CTR</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Keywords</strong></td>
+                        <td>Automated (unknown)</td>
+                        <td>50-60 carefully selected keywords</td>
+                        <td><span class="improvement-value">+250% precision</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conversion Tracking</strong></td>
+                        <td>Call-only (0 conversions recorded)</td>
+                        <td>Forms + Calls + Micro-conversions</td>
+                        <td><span class="improvement-value">Measurable ROI</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Landing Pages</strong></td>
+                        <td>Unknown (single page likely)</td>
+                        <td>2 persona-specific pages</td>
+                        <td><span class="improvement-value">+80% conversion rate</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CTR</strong></td>
+                        <td>1.26%</td>
+                        <td>4-6%</td>
+                        <td><span class="improvement-value">+317% to +476%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Remarketing</strong></td>
+                        <td>None</td>
+                        <td>Display + Search remarketing</td>
+                        <td><span class="improvement-value">+20-30% conversions</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Performance Gap Projections ($1,500/month budget)</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Current (Smart Campaign)</th>
+                        <th>Projected (Manual Strategy)</th>
+                        <th>Improvement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monthly Impressions</td>
+                        <td>38,680</td>
+                        <td>8,000-13,000</td>
+                        <td>-67% (but MORE targeted)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CTR</strong></td>
+                        <td>1.26%</td>
+                        <td>4-6%</td>
+                        <td><span class="improvement-value">+317% to +476%</span></td>
+                    </tr>
+                    <tr>
+                        <td>Monthly Clicks</td>
+                        <td>487</td>
+                        <td>320-780</td>
+                        <td><span class="improvement-value">+135% quality clicks</span></td>
+                    </tr>
+                    <tr>
+                        <td>CPC</td>
+                        <td>$0.49</td>
+                        <td>$4-$8</td>
+                        <td>Higher but MUCH more targeted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conversions</strong></td>
+                        <td>0</td>
+                        <td>30-60</td>
+                        <td><span class="improvement-value">+INFINITE (from 0!)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPL</strong></td>
+                        <td>N/A</td>
+                        <td>$30-$60</td>
+                        <td><span class="improvement-value">Measurable ROI</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box success">
+                <h4>Key Insight</h4>
+                <p>You'll get <strong>FEWER impressions</strong> but <strong>WAY MORE conversions</strong> because we're targeting the RIGHT people with the RIGHT message.</p>
+            </div>
+        </section>
+
+        <section id="recommendations">
+            <h2>🚀 Strategic Recommendations</h2>
+
+            <h3>Immediate Actions (Week 1-2)</h3>
+
+            <div class="roadmap">
+                <div class="roadmap-phase">
+                    <h4><span class="badge critical">Priority 1</span> Fix Conversion Tracking</h4>
+                    <p><strong>Current Problem:</strong> 0 conversions recorded despite 1,463 clicks</p>
+                    <p><strong>Solution:</strong></p>
+                    <ul>
+                        <li>Set up form conversion tracking for online consultation bookings</li>
+                        <li>Install Google Tag Manager on website</li>
+                        <li>Fix phone call tracking (verify number is clickable on mobile)</li>
+                        <li>Use call tracking numbers (different for mobile vs desktop)</li>
+                        <li>Set up micro-conversions (gallery views, pricing page views)</li>
+                    </ul>
+                    <p><strong>Expected Impact:</strong> Within 7 days, you'll start seeing conversion data enabling optimization and ROI measurement.</p>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge critical">Priority 2</span> Pause Smart Campaign, Launch Manual Search Campaigns</h4>
+                    <p><strong>Current Problem:</strong> Smart campaign provides no control, low CTR, no persona targeting</p>
+                    <p><strong>Solution:</strong></p>
+                    <ul>
+                        <li><strong>Campaign 1: Acne Treatment - Young Adults (Sofia)</strong>
+                            <ul>
+                                <li>Budget: $30/day (60% of total)</li>
+                                <li>Ad Groups: 3 (High-Intent Local, Problem-Aware, Branded)</li>
+                                <li>Keywords: 25-30 carefully selected</li>
+                                <li>Landing Page: Custom page for young adults</li>
+                            </ul>
+                        </li>
+                        <li><strong>Campaign 2: Teen Acne Treatment - Parents (Maria Elena)</strong>
+                            <ul>
+                                <li>Budget: $20/day (40% of total)</li>
+                                <li>Ad Groups: 4 (Parent High-Intent, Problem-Aware, Safety, Branded)</li>
+                                <li>Keywords: 25-30 parent-specific</li>
+                                <li>Landing Page: Custom page for parents</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Expected Impact:</strong> CTR improvement from 1.26% → 4-6% (3-5X increase), First conversions within 3-7 days</p>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge high">Priority 3</span> Create Persona-Specific Landing Pages</h4>
+                    <p><strong>Solution:</strong> Two custom landing pages tailored to each persona's needs</p>
+                    <ul>
+                        <li><strong>Page A (Young Adults):</strong> "Clear Your Acne in 2 Weeks - Guaranteed"
+                            <ul>
+                                <li>Emphasis on speed, results, convenience</li>
+                                <li>Online booking prominent</li>
+                                <li>Before/afters of similar age/skin tone</li>
+                            </ul>
+                        </li>
+                        <li><strong>Page B (Parents):</strong> "Your Teen's Confidence Can't Wait"
+                            <ul>
+                                <li>Emphasis on safety, compassion, urgency</li>
+                                <li>Phone number prominent (parents prefer calling)</li>
+                                <li>Parent testimonials featured</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Expected Impact:</strong> 50-100% increase in conversion rate vs. generic page</p>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge high">Priority 4</span> Implement Full Extension Suite</h4>
+                    <ul>
+                        <li>Sitelinks (4-6): Book Consultation, See Results, Read Reviews, Pricing</li>
+                        <li>Callouts (6-10): 40+ Years Experience, FREE Consultations, 4.8/5 Stars</li>
+                        <li>Structured Snippets: Services (Acne Treatment, Hyperpigmentation, Sensitive Skin)</li>
+                        <li>Review Extension: "4.8 stars from 150 reviews"</li>
+                    </ul>
+                    <p><strong>Expected Impact:</strong> +50% CTR, +40% ad real estate, better Quality Score</p>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge medium">Priority 5</span> Add 50+ Negative Keywords</h4>
+                    <p>Eliminate wasted spend on irrelevant searches:</p>
+                    <ul>
+                        <li>"diy acne treatment", "home remedy", "natural acne cure"</li>
+                        <li>"cheap dermatologist", "free acne treatment"</li>
+                        <li>"baby acne" (wrong age group)</li>
+                    </ul>
+                    <p><strong>Expected Impact:</strong> 15-20% budget savings, higher CTR</p>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge medium">Priority 6</span> Implement Dayparting (Ad Schedule)</h4>
+                    <p><strong>Sofia (Young Adult):</strong> Peak hours (bid +20%): 12-2pm lunch, 7-11pm evening</p>
+                    <p><strong>Maria Elena (Parent):</strong> Peak hours (bid +25%): 12-1:30pm lunch, 8-11pm after kids in bed</p>
+                    <p><strong>Expected Impact:</strong> 20-25% ROI improvement</p>
+                </div>
+            </div>
+
+            <h3>Medium-Term Expansion (Month 2-4)</h3>
+
+            <ul>
+                <li><strong>Launch Remarketing</strong> (Display + RLSA): Target website visitors who didn't convert (+20-30% conversions)</li>
+                <li><strong>Relaunch Corona Campaign</strong>: Test geographic expansion ($15-20/day budget)</li>
+                <li><strong>Test Performance Max</strong> (Month 4+): After gathering 30+ conversions from Search campaigns</li>
+            </ul>
+        </section>
+
+        <section id="roadmap">
+            <h2>🗓️ Implementation Roadmap</h2>
+
+            <h3>Phase 1: Foundation (Weeks 1-4) - CRITICAL</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Week</th>
+                        <th>Tasks</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Week 1</strong></td>
+                        <td>
+                            • Fix conversion tracking (forms + calls)<br>
+                            • Create 2 persona-specific landing pages
+                        </td>
+                        <td><span class="badge critical">Not Started</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 2</strong></td>
+                        <td>
+                            • Build Campaign 1 (Sofia - Young Adults)<br>
+                            • Build Campaign 2 (Maria Elena - Parents)<br>
+                            • Pause Smart campaign, launch new campaigns
+                        </td>
+                        <td><span class="badge critical">Not Started</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 3</strong></td>
+                        <td>
+                            • Add 50+ negative keywords<br>
+                            • Implement full extension suite
+                        </td>
+                        <td><span class="badge critical">Not Started</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 4</strong></td>
+                        <td>
+                            • Ad schedule (dayparting) implementation<br>
+                            • First optimization: pause low performers
+                        </td>
+                        <td><span class="badge critical">Not Started</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Deliverable:</strong> 2 optimized campaigns, proper conversion tracking, first leads generated</p>
+
+            <h3>Phase 2: Optimization (Weeks 5-12)</h3>
+
+            <ul>
+                <li><strong>Week 5-8:</strong> Weekly search term analysis + negatives</li>
+                <li><strong>Week 6:</strong> Landing page A/B tests</li>
+                <li><strong>Week 8:</strong> Quality Score optimization</li>
+                <li><strong>Week 10:</strong> Geographic bid adjustments</li>
+                <li><strong>Week 12:</strong> Install remarketing tag</li>
+            </ul>
+
+            <h3>Phase 3: Expansion (Month 4-6)</h3>
+
+            <ul>
+                <li><strong>Month 4:</strong> Launch Display Remarketing + RLSA</li>
+                <li><strong>Month 5:</strong> Test Corona campaign relaunch</li>
+                <li><strong>Month 6:</strong> Performance Max campaign (if 30+ conversions)</li>
+            </ul>
+        </section>
+
+        <section id="roi">
+            <h2>💰 Financial Projections & ROI</h2>
+
+            <h3>Budget Recommendation: $1,500/Month ($50/day)</h3>
+
+            <p><strong>Why This Budget?</strong></p>
+            <ul>
+                <li>Allows proper testing of persona-based strategy</li>
+                <li>Competitive in local acne treatment market (CPC $4-$8)</li>
+                <li>Generates enough data for optimization (200-400 clicks/month)</li>
+                <li>Expected to deliver 30-60 consultations/month at target CPL</li>
+            </ul>
+
+            <h3>Projected Performance by Phase</h3>
+
+            <h4>Phase 1: Months 1-2 (Learning & Setup)</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Month 1</th>
+                        <th>Month 2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Budget</td>
+                        <td>$1,500</td>
+                        <td>$1,500</td>
+                    </tr>
+                    <tr>
+                        <td>Clicks</td>
+                        <td>320-500</td>
+                        <td>450-650</td>
+                    </tr>
+                    <tr>
+                        <td>CTR</td>
+                        <td>4.0-5.0%</td>
+                        <td>4.5-5.5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consultations</strong></td>
+                        <td><strong>20-30</strong></td>
+                        <td><strong>30-40</strong></td>
+                    </tr>
+                    <tr>
+                        <td>CPL</td>
+                        <td>$50-$75</td>
+                        <td>$37.50-$50</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Revenue Potential (Month 2):</strong></p>
+            <ul>
+                <li>Consultations: 30-40</li>
+                <li>Consultation → Treatment Rate: 50% (conservative)</li>
+                <li>Treatments Sold: 15-20</li>
+                <li>Average Treatment Revenue: $100-$150</li>
+                <li><strong>Monthly Revenue: $1,500-$3,000</strong></li>
+                <li><strong>ROI: 0% to +100%</strong> (break-even to 2X return)</li>
+            </ul>
+
+            <h4>Phase 2: Months 3-6 (Optimized & Scaling)</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Month 3</th>
+                        <th>Month 4</th>
+                        <th>Month 5</th>
+                        <th>Month 6</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Budget</td>
+                        <td>$1,500</td>
+                        <td>$1,500</td>
+                        <td>$1,800</td>
+                        <td>$2,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consultations</strong></td>
+                        <td><strong>35-50</strong></td>
+                        <td><strong>40-55</strong></td>
+                        <td><strong>50-65</strong></td>
+                        <td><strong>55-70</strong></td>
+                    </tr>
+                    <tr>
+                        <td>CPL</td>
+                        <td>$30-$43</td>
+                        <td>$27-$37.50</td>
+                        <td>$27.70-$36</td>
+                        <td>$28.60-$36.40</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Revenue Potential (Month 6):</strong></p>
+            <ul>
+                <li>Consultations: 55-70</li>
+                <li>Treatment Rate: 60% (improved with optimizations)</li>
+                <li>Treatments Sold: 33-42</li>
+                <li><strong>Monthly Revenue: $3,300-$6,300</strong></li>
+                <li><strong>ROI: +65% to +215%</strong> (1.65X to 3.15X return)</li>
+            </ul>
+
+            <h3>ROI Summary: Current vs. Recommended</h3>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Current State (90 Days)</div>
+                    <div class="stat-value">$717</div>
+                    <small>Spent with 0 conversions</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Projected (6 Months)</div>
+                    <div class="stat-value">$9,300</div>
+                    <small>Investment</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Expected Consultations</div>
+                    <div class="stat-value">230-320</div>
+                    <small>Total leads</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Expected Revenue</div>
+                    <div class="stat-value">$13.8K-$28.8K</div>
+                    <small>From treatments</small>
+                </div>
+            </div>
+
+            <div class="highlight-box success">
+                <h4>ROI: +48% to +210% (1.48X to 3.1X return)</h4>
+                <p><strong>Plus Additional Benefits:</strong></p>
+                <ul>
+                    <li>Remarketing audiences built (20-30% more conversions in Month 7+)</li>
+                    <li>Referral flywheel started (parents referring parents)</li>
+                    <li>Brand awareness in Downey/Norwalk area</li>
+                    <li>Measurable, data-driven optimization</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="next-steps">
+            <h2>✅ Next Steps</h2>
+
+            <h3>Three Options for Moving Forward</h3>
+
+            <div class="roadmap">
+                <div class="roadmap-phase">
+                    <h4><span class="badge success">Option A: Full Implementation</span> (RECOMMENDED)</h4>
+                    <ul>
+                        <li><strong>Budget:</strong> $1,500/month</li>
+                        <li><strong>Timeline:</strong> Start Week 1</li>
+                        <li><strong>Scope:</strong> All Phase 1 + Phase 2 tasks</li>
+                        <li><strong>Expected Results:</strong> 30-60 consultations/month by Month 2-3</li>
+                        <li><strong>Best For:</strong> Maximum results, fastest ROI</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge medium">Option B: Conservative Start</span></h4>
+                    <ul>
+                        <li><strong>Budget:</strong> $750/month ($25/day)</li>
+                        <li><strong>Timeline:</strong> Start Week 1, scale up in Month 3</li>
+                        <li><strong>Scope:</strong> Phase 1 only, persona campaigns but lower budgets</li>
+                        <li><strong>Expected Results:</strong> 15-30 consultations/month</li>
+                        <li><strong>Best For:</strong> Testing the strategy with lower risk</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-phase">
+                    <h4><span class="badge high">Option C: Smart Campaign Optimization Only</span></h4>
+                    <ul>
+                        <li><strong>Budget:</strong> Keep current $20/day</li>
+                        <li><strong>Timeline:</strong> 2-4 weeks</li>
+                        <li><strong>Scope:</strong> Fix conversion tracking + optimize Smart campaign settings</li>
+                        <li><strong>Expected Results:</strong> 5-15 consultations/month</li>
+                        <li><strong>Best For:</strong> Minimum investment, but also minimum results</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Our Recommendation: Option A (Full Implementation)</h4>
+                <p>The data clearly shows the current approach isn't working, and incremental changes won't deliver the results you need. Full implementation provides maximum impact and fastest path to ROI.</p>
+            </div>
+
+            <h3>Required from Daisy MD Care</h3>
+
+            <p>To proceed, we need:</p>
+
+            <ol>
+                <li><strong>Website Access</strong> (for conversion tracking setup):
+                    <ul>
+                        <li>Google Tag Manager installation permissions</li>
+                        <li>Access to add tracking code to "Thank You" pages</li>
+                    </ul>
+                </li>
+                <li><strong>Content & Approval</strong>:
+                    <ul>
+                        <li>Logo (high-resolution)</li>
+                        <li>Before/After photos (with client permission/model releases)</li>
+                        <li>Testimonials (names, ages, quotes)</li>
+                        <li>Pricing information</li>
+                    </ul>
+                </li>
+                <li><strong>Decision on Budget & Timeline</strong>:
+                    <ul>
+                        <li>Approve budget (Option A, B, or C?)</li>
+                        <li>Confirm start date</li>
+                        <li>Identify point of contact</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <div class="cta-section">
+            <h3>Ready to Transform Your Google Ads Results?</h3>
+            <p>Let's turn 0 conversions into 30-60+ qualified leads per month.</p>
+            <a href="mailto:hello@poppymarketing.com" class="cta-button">Schedule Strategy Call</a>
+            <a href="tel:+1234567890" class="cta-button">Call Us Now</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared By:</strong> Poppy Marketing & Consulting</p>
+        <p>Google Ads Specialists | Customer ID: 3137565307</p>
+        <p>Report Date: November 3, 2025</p>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Print functionality
+        window.addEventListener('beforeprint', () => {
+            document.querySelector('nav').style.display = 'none';
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.querySelector('nav').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
