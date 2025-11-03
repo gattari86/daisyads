@@ -3,1327 +3,1249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daisy MD Care - Google Ads Audit & Strategic Recommendations</title>
+    <title>Your Google Ads Growth Strategy - DaisyMD Care</title>
     <style>
+        :root {
+            /* DaisyMD Brand Colors */
+            --deep-teal: #0e3a47;
+            --deep-teal-dark: #0a2b35;
+            --deep-teal-light: #1a4d5c;
+            --deep-teal-muted: #4a7a87;
+
+            --soft-cream: #f7f8f2;
+            --soft-cream-warm: #f4f6ee;
+            --soft-cream-rich: #f0f2e8;
+
+            --mint-green: #6dd1ca;
+            --mint-green-light: #8ddbcf;
+            --mint-green-pale: #b8e8e3;
+
+            --bright-aqua: #1eafd0;
+            --bright-aqua-light: #4ac0d9;
+            --bright-aqua-pale: #87d4e5;
+
+            --light-grey: #dfdfdf;
+            --medium-grey: #c8c8c8;
+            --dark-grey: #b5b5b5;
+
+            --pure-white: #ffffff;
+            --rich-black: #1a1a1a;
+
+            /* Gradients */
+            --primary-gradient: linear-gradient(135deg, #1eafd0 0%, #4ac0d9 100%);
+            --secondary-gradient: linear-gradient(90deg, #6dd1ca 0%, #8ddbcf 100%);
+            --hero-gradient: linear-gradient(135deg, #0e3a47 0%, rgba(14,58,71,0.8) 50%, rgba(109,209,202,0.1) 100%);
+            --footer-gradient: linear-gradient(180deg, #0a2b35 0%, #0e3a47 100%);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --primary-color: #8B4789;
-            --secondary-color: #E8A0BF;
-            --accent-color: #FDB5C9;
-            --dark-color: #2C2C2C;
-            --light-color: #F8F9FA;
-            --border-color: #E0E0E0;
-            --success-color: #4CAF50;
-            --warning-color: #FF9800;
-            --danger-color: #F44336;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--rich-black);
+            background-color: var(--soft-cream);
+            overflow-x: hidden;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--dark-color);
-            background-color: var(--light-color);
+        .hero {
+            background: var(--hero-gradient);
+            color: var(--pure-white);
+            padding: 80px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(109,209,202,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .report-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .meta-card {
+            background: var(--pure-white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(14, 58, 71, 0.15);
+            text-align: center;
+            border-top: 4px solid var(--mint-green);
+        }
+
+        .meta-label {
+            font-size: 0.9rem;
+            color: var(--deep-teal-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            color: var(--deep-teal);
+            font-weight: 700;
         }
 
         .container {
             max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+            margin: 60px auto;
+            padding: 0 20px;
         }
 
-        header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        .section {
+            background: var(--pure-white);
+            margin-bottom: 40px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(14, 58, 71, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(14, 58, 71, 0.12);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--deep-teal) 0%, var(--deep-teal-light) 100%);
+            color: var(--pure-white);
+            padding: 30px;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
             font-weight: 700;
-        }
-
-        header .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.95;
-            font-weight: 300;
-        }
-
-        .report-meta {
-            background: white;
-            padding: 20px;
-            margin: -30px auto 30px;
-            max-width: 900px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            display: flex;
+            align-items: center;
             gap: 15px;
         }
 
-        .report-meta-item {
-            padding: 10px;
-            border-left: 3px solid var(--primary-color);
+        .section-content {
+            padding: 40px 30px;
         }
 
-        .report-meta-item strong {
-            display: block;
-            color: var(--primary-color);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        nav {
-            background: white;
-            padding: 20px;
+        .alert {
+            padding: 25px;
+            border-radius: 12px;
             margin-bottom: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 20px;
-            z-index: 100;
+            border-left: 6px solid;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
 
-        nav h3 {
-            margin-bottom: 15px;
-            color: var(--primary-color);
+        .alert-danger {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+            border-color: #dc2626;
+            color: #991b1b;
         }
 
-        nav ul {
-            list-style: none;
+        .alert-success {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-color: var(--mint-green);
+            color: #065f46;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-color: var(--bright-aqua);
+            color: #1e40af;
+        }
+
+        .alert h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
             gap: 10px;
-        }
-
-        nav a {
-            color: var(--dark-color);
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-            background: var(--light-color);
-            display: block;
-        }
-
-        nav a:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        section {
-            background: white;
-            padding: 40px;
-            margin-bottom: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-
-        h2 {
-            color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 3px solid var(--accent-color);
-        }
-
-        h3 {
-            color: var(--dark-color);
-            font-size: 1.5rem;
-            margin: 30px 0 15px;
-        }
-
-        h4 {
-            color: var(--primary-color);
-            font-size: 1.2rem;
-            margin: 20px 0 10px;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, #FFF5F7 0%, #FFF9FB 100%);
-            border-left: 4px solid var(--primary-color);
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 5px;
-        }
-
-        .highlight-box.success {
-            border-left-color: var(--success-color);
-            background: linear-gradient(135deg, #F1F8F4 0%, #F8FDF9 100%);
-        }
-
-        .highlight-box.warning {
-            border-left-color: var(--warning-color);
-            background: linear-gradient(135deg, #FFF8E1 0%, #FFFBF0 100%);
-        }
-
-        .highlight-box.danger {
-            border-left-color: var(--danger-color);
-            background: linear-gradient(135deg, #FFEBEE 0%, #FFF5F6 100%);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: white;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        th {
-            background: var(--primary-color);
-            color: white;
-            padding: 15px;
-            text-align: left;
-            font-weight: 600;
-        }
-
-        td {
-            padding: 12px 15px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover {
-            background: var(--light-color);
         }
 
         .stat-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
             margin: 30px 0;
         }
 
         .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(247,248,242,1) 0%, rgba(240,242,232,0.95) 100%);
+            padding: 30px;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            border-top: 4px solid var(--primary-color);
-            transition: transform 0.3s ease;
+            border-top: 4px solid var(--bright-aqua);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 12px rgba(14, 58, 71, 0.06);
         }
 
         .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(14, 58, 71, 0.12);
+            border-top-color: var(--mint-green);
         }
 
-        .stat-card .stat-value {
-            font-size: 2.5rem;
+        .stat-value {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--deep-teal);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--deep-teal-muted);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-sublabel {
+            font-size: 0.85rem;
+            color: var(--medium-grey);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(14, 58, 71, 0.06);
+        }
+
+        .comparison-table thead {
+            background: var(--deep-teal);
+            color: var(--pure-white);
+        }
+
+        .comparison-table th {
+            padding: 18px 15px;
+            text-align: left;
             font-weight: 700;
-            color: var(--primary-color);
-            margin: 10px 0;
-        }
-
-        .stat-card .stat-label {
-            font-size: 0.9rem;
-            color: #666;
+            font-size: 0.95rem;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .persona-card {
-            background: linear-gradient(135deg, #FFF5F7 0%, white 100%);
-            padding: 30px;
-            margin: 20px 0;
-            border-radius: 10px;
-            border: 2px solid var(--accent-color);
+        .comparison-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid var(--light-grey);
+            font-size: 0.95rem;
         }
 
-        .persona-card h4 {
-            color: var(--primary-color);
-            margin-bottom: 15px;
+        .comparison-table tbody tr {
+            background: var(--pure-white);
+            transition: background-color 0.2s ease;
+        }
+
+        .comparison-table tbody tr:hover {
+            background-color: var(--soft-cream);
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
         }
 
         .badge {
             display: inline-block;
-            padding: 5px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: 600;
-            margin: 5px 5px 5px 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .badge.critical {
-            background: #FFEBEE;
-            color: #D32F2F;
+        .badge-danger {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: var(--pure-white);
         }
 
-        .badge.high {
-            background: #FFF3E0;
-            color: #F57C00;
+        .badge-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: var(--pure-white);
         }
 
-        .badge.medium {
-            background: #FFF9C4;
-            color: #F9A825;
+        .badge-success {
+            background: var(--secondary-gradient);
+            color: var(--pure-white);
         }
 
-        .badge.success {
-            background: #E8F5E9;
-            color: #388E3C;
-        }
-
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 50px;
-            text-align: center;
-            border-radius: 10px;
-            margin: 40px 0;
-        }
-
-        .cta-section h3 {
-            color: white;
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: white;
-            color: var(--primary-color);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            margin: 10px;
-        }
-
-        .cta-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-        }
-
-        .roadmap {
+        .persona-grid {
             display: grid;
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
             margin: 30px 0;
         }
 
-        .roadmap-phase {
-            background: var(--light-color);
-            padding: 25px;
-            border-radius: 10px;
-            border-left: 5px solid var(--primary-color);
+        .persona-card {
+            background: linear-gradient(180deg, var(--pure-white) 0%, var(--soft-cream) 100%);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(14, 58, 71, 0.1);
+            border: 2px solid var(--mint-green-pale);
+            transition: all 0.3s ease;
         }
 
-        .roadmap-phase h4 {
-            margin-top: 0;
+        .persona-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(14, 58, 71, 0.15);
+            border-color: var(--mint-green);
         }
 
-        ul {
-            margin-left: 20px;
-            margin-top: 10px;
+        .persona-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--mint-green-pale);
         }
 
-        li {
+        .persona-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .persona-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-teal);
+            margin-bottom: 5px;
+        }
+
+        .persona-role {
+            color: var(--deep-teal-muted);
+            font-size: 1rem;
+        }
+
+        .persona-detail {
+            margin-bottom: 20px;
+        }
+
+        .persona-detail h4 {
+            color: var(--deep-teal);
+            font-size: 1rem;
             margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        @media print {
-            nav {
-                display: none;
-            }
-
-            section {
-                page-break-inside: avoid;
-            }
-
-            .cta-section {
-                display: none;
-            }
+        .persona-detail ul {
+            list-style: none;
+            padding-left: 0;
         }
 
+        .persona-detail li {
+            padding: 6px 0 6px 20px;
+            position: relative;
+            color: var(--rich-black);
+            font-size: 0.95rem;
+        }
+
+        .persona-detail li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--mint-green);
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-phase {
+            text-align: right;
+            padding: 15px 20px;
+            background: var(--primary-gradient);
+            color: var(--pure-white);
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(30, 175, 208, 0.3);
+            height: fit-content;
+        }
+
+        .timeline-content {
+            background: var(--pure-white);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--mint-green);
+            box-shadow: 0 2px 12px rgba(14, 58, 71, 0.06);
+        }
+
+        .timeline-content h3 {
+            color: var(--deep-teal);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-content li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            color: var(--rich-black);
+        }
+
+        .timeline-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--mint-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .cta-section {
+            background: var(--primary-gradient);
+            color: var(--pure-white);
+            padding: 60px 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 8px 30px rgba(30, 175, 208, 0.3);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--pure-white);
+            color: var(--deep-teal);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            background: var(--soft-cream);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-gradient);
+            color: var(--pure-white);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(109, 209, 202, 0.4);
+            background: linear-gradient(90deg, #8ddbcf 0%, #b8e8e3 100%);
+        }
+
+        footer {
+            background: var(--footer-gradient);
+            color: var(--pure-white);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(109,209,202,0.2) 0%, rgba(30,175,208,0.15) 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--deep-teal);
+        }
+
+        /* Mobile Optimization */
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
+            .hero {
+                padding: 60px 20px 40px;
             }
 
-            .container {
-                padding: 10px;
-            }
-
-            section {
-                padding: 20px;
-            }
-
-            nav ul {
-                flex-direction: column;
-            }
-
-            table {
-                font-size: 0.9rem;
+            .section-content {
+                padding: 25px 20px;
             }
 
             .stat-grid {
                 grid-template-columns: 1fr;
             }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .timeline-phase {
+                text-align: left;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 10px;
+            }
+
+            .persona-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                padding: 40px 20px;
+            }
         }
 
-        .comparison-table td:nth-child(2) {
-            background: #FFEBEE;
+        /* Print Styles */
+        @media print {
+            .hero {
+                background: var(--deep-teal);
+                color: var(--pure-white);
+            }
+
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid var(--light-grey);
+            }
+
+            .btn {
+                display: none;
+            }
         }
 
-        .comparison-table td:nth-child(3) {
-            background: #E8F5E9;
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
         }
 
-        .improvement-value {
-            font-weight: 700;
-            color: var(--success-color);
+        /* Loading Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .footer {
-            text-align: center;
-            padding: 40px 20px;
-            background: var(--dark-color);
-            color: white;
-            margin-top: 50px;
+        .section {
+            animation: fadeIn 0.6s ease-out;
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>📊 Daisy MD Care</h1>
-        <p class="subtitle">Google Ads Audit & Strategic Recommendations</p>
-    </header>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>📈 Your Path to 18-19 Monthly Consultations</h1>
+            <p class="hero-subtitle">Data-Driven Google Ads Strategy for DaisyMD Care</p>
+        </div>
+    </div>
 
+    <!-- Report Meta -->
+    <div class="report-meta">
+        <div class="meta-card">
+            <div class="meta-label">Prepared For</div>
+            <div class="meta-value">DaisyMD Care</div>
+        </div>
+        <div class="meta-card">
+            <div class="meta-label">Report Date</div>
+            <div class="meta-value">November 3, 2025</div>
+        </div>
+        <div class="meta-card">
+            <div class="meta-label">Analysis Period</div>
+            <div class="meta-value">Last 90 Days</div>
+        </div>
+        <div class="meta-card">
+            <div class="meta-label">Recommended Budget</div>
+            <div class="meta-value">$30/Day</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
     <div class="container">
-        <div class="report-meta">
-            <div class="report-meta-item">
-                <strong>Prepared For</strong>
-                Daisy MD Care
+
+        <!-- Executive Summary -->
+        <section class="section">
+            <div class="section-header">
+                🎯 What We Found
             </div>
-            <div class="report-meta-item">
-                <strong>Account ID</strong>
-                3137565307
-            </div>
-            <div class="report-meta-item">
-                <strong>Report Date</strong>
-                November 3, 2025
-            </div>
-            <div class="report-meta-item">
-                <strong>Prepared By</strong>
-                Poppy Marketing & Consulting
-            </div>
-        </div>
-
-        <nav>
-            <h3>📋 Quick Navigation</h3>
-            <ul>
-                <li><a href="#executive-summary">Executive Summary</a></li>
-                <li><a href="#current-audit">Current Audit</a></li>
-                <li><a href="#personas">Customer Personas</a></li>
-                <li><a href="#gap-analysis">Gap Analysis</a></li>
-                <li><a href="#recommendations">Recommendations</a></li>
-                <li><a href="#roadmap">Implementation Roadmap</a></li>
-                <li><a href="#roi">Financial Projections</a></li>
-                <li><a href="#next-steps">Next Steps</a></li>
-            </ul>
-        </nav>
-
-        <section id="executive-summary">
-            <h2>🎯 Executive Summary</h2>
-
-            <p>We conducted a comprehensive audit of your Google Ads account and developed a data-driven strategy based on detailed customer persona research. Our analysis reveals <strong>significant optimization opportunities</strong> that could dramatically improve your lead generation and ROI.</p>
-
-            <div class="highlight-box danger">
-                <h4>🚨 Critical Finding</h4>
-                <p><strong>Your current campaign has spent $717.47 in 90 days with 0 tracked conversions.</strong></p>
-                <p>This Smart Campaign lacks proper targeting, conversion tracking, and optimization controls necessary for a specialized acne treatment clinic.</p>
-            </div>
-
-            <h3>Key Findings at a Glance</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Current State</th>
-                        <th>Opportunity</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Campaign Type</strong></td>
-                        <td>Smart Campaign (automated, limited control)</td>
-                        <td>Manual Search Campaign (persona-targeted, optimized)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Conversions (90 days)</strong></td>
-                        <td>0 tracked conversions</td>
-                        <td>30-60+ conversions/month potential</td>
-                    </tr>
-                    <tr>
-                        <td><strong>CTR</strong></td>
-                        <td>1.26% (below average)</td>
-                        <td>4-6% target (3-5X improvement)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ad Spend</strong></td>
-                        <td>$717.47 (90 days, ~$8/day average)</td>
-                        <td>Recommended: $50/day for optimal results</td>
-                    </tr>
-                    <tr>
-                        <td><strong>CPL</strong></td>
-                        <td>Unable to calculate (no conversions)</td>
-                        <td>$30-$60 projected</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Persona Targeting</strong></td>
-                        <td>None (automated Smart campaign)</td>
-                        <td>Dual-persona strategy (Young Adults + Parents)</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="stat-grid">
-                <div class="stat-card">
-                    <div class="stat-label">Current Investment</div>
-                    <div class="stat-value">$717</div>
-                    <small>Last 90 days</small>
+            <div class="section-content">
+                <div class="alert alert-danger">
+                    <h3>⚠️ The Problem</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">Your current Google Ads campaign has spent <strong>$717.47 over the last 90 days with 0 tracked consultations</strong>. This doesn't mean the ads aren't working—it means we can't see what's working because conversion tracking isn't set up properly.</p>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-label">Current Conversions</div>
-                    <div class="stat-value">0</div>
-                    <small>Tracked leads</small>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Projected Monthly Leads</div>
-                    <div class="stat-value">30-60</div>
-                    <small>With recommended strategy</small>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Estimated ROI Improvement</div>
-                    <div class="stat-value">+300%</div>
-                    <small>Within 3-6 months</small>
-                </div>
-            </div>
 
-            <div class="highlight-box success">
-                <h4>💡 Bottom Line</h4>
-                <p><strong>Projected Performance:</strong> $1,500/month budget could generate <strong>30-60 qualified consultation bookings/month</strong> with proper strategy implementation.</p>
-                <p><strong>Estimated ROI Improvement:</strong> <span class="improvement-value">+300% to +500%</span> within 3-6 months</p>
+                <div class="alert alert-success">
+                    <h3>✅ The Opportunity</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">With proper campaign setup and a <strong>$30/day budget</strong>, we project <span class="highlight">18-19 monthly consultations</span> that you can track and optimize. This means knowing exactly which ads bring in patients and which don't.</p>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">$717</div>
+                        <div class="stat-label">Current 90-Day Spend</div>
+                        <div class="stat-sublabel">No conversion tracking</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">18-19</div>
+                        <div class="stat-label">Projected Monthly Leads</div>
+                        <div class="stat-sublabel">With recommended strategy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$900</div>
+                        <div class="stat-label">Monthly Budget</div>
+                        <div class="stat-sublabel">$30/day investment</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$47</div>
+                        <div class="stat-label">Cost Per Lead</div>
+                        <div class="stat-sublabel">Target range: $40-55</div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="current-audit">
-            <h2>🔍 Current Account Audit</h2>
-
-            <h3>Campaign Performance (Last 90 Days: Aug 5 - Nov 3, 2025)</h3>
-
-            <h4>✅ Active Campaign: Daisy MD Care Downey Campaign</h4>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Value</th>
-                        <th>Analysis</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Campaign ID</td>
-                        <td>21398109305</td>
-                        <td>Currently Running</td>
-                    </tr>
-                    <tr>
-                        <td>Campaign Type</td>
-                        <td><strong>Smart Campaign</strong></td>
-                        <td><span class="badge high">⚠️ Limited control & optimization</span></td>
-                    </tr>
-                    <tr>
-                        <td>Daily Budget</td>
-                        <td>$20.00</td>
-                        <td>Under-funded for optimal performance</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Total Spend</strong></td>
-                        <td><strong>$717.47</strong></td>
-                        <td>~$8/day average (60% below budget)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Impressions</strong></td>
-                        <td><strong>116,040</strong></td>
-                        <td>Good visibility</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Clicks</strong></td>
-                        <td><strong>1,463</strong></td>
-                        <td>Decent traffic</td>
-                    </tr>
-                    <tr>
-                        <td><strong>CTR</strong></td>
-                        <td><strong>1.26%</strong></td>
-                        <td><span class="badge high">⚠️ Below industry average (2-4%)</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Avg CPC</strong></td>
-                        <td><strong>$0.49</strong></td>
-                        <td><span class="badge success">Excellent! Very cost-efficient</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Conversions</strong></td>
-                        <td><strong>0</strong></td>
-                        <td><span class="badge critical">🚨 CRITICAL ISSUE</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>CPL</strong></td>
-                        <td>N/A</td>
-                        <td>Cannot calculate without conversions</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="highlight-box warning">
-                <h4>Key Insight</h4>
-                <p>Your CPC ($0.49) is excellent, but the <strong>lack of conversions</strong> means we're spending money without measuring results. This is like driving blindfolded - we don't know if the campaign is working.</p>
+        <!-- Current Situation -->
+        <section class="section">
+            <div class="section-header">
+                🔍 What's Happening Right Now
             </div>
+            <div class="section-content">
+                <h3 style="color: var(--deep-teal); margin-bottom: 20px; font-size: 1.4rem;">Your Current Campaign Analysis</h3>
 
-            <h3>🤖 Smart Campaign Limitations</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current Performance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Campaign Type</strong></td>
+                            <td>Smart Campaign (Limited Control)</td>
+                            <td><span class="badge badge-warning">Needs Upgrade</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monthly Spend</strong></td>
+                            <td>~$239/month ($20/day budget)</td>
+                            <td><span class="badge badge-warning">Under-Invested</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Impressions (90 days)</strong></td>
+                            <td>116,040 people saw your ads</td>
+                            <td><span class="badge badge-success">Good Reach</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clicks (90 days)</strong></td>
+                            <td>1,463 clicks to your website</td>
+                            <td><span class="badge badge-success">Good Traffic</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Click Rate (CTR)</strong></td>
+                            <td>1.26% (Industry avg: 3-5%)</td>
+                            <td><span class="badge badge-warning">Below Average</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost Per Click</strong></td>
+                            <td>$0.49 (Very competitive)</td>
+                            <td><span class="badge badge-success">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conversion Tracking</strong></td>
+                            <td>0 tracked conversions</td>
+                            <td><span class="badge badge-danger">Critical Issue</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Keywords Visibility</strong></td>
+                            <td>Hidden (Smart Campaign limitation)</td>
+                            <td><span class="badge badge-danger">No Control</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ad Copy Control</strong></td>
+                            <td>Auto-generated by Google</td>
+                            <td><span class="badge badge-warning">Limited</span></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-            <p>Your current <strong>"Daisy MD Care Downey Campaign" is a Smart Campaign</strong>. Here's what that means:</p>
-
-            <div class="stat-grid">
-                <div class="stat-card">
-                    <div class="stat-label">✅ Easy to set up</div>
-                    <small>Designed for beginners</small>
+                <div class="alert alert-info" style="margin-top: 30px;">
+                    <h3>💡 What This Means</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.8;">Your ads are getting clicks at a great price, but we can't tell if those clicks are turning into patients. Smart Campaigns work for very basic businesses, but for a specialized medical practice like yours, you need more control to target the right patients with the right message.</p>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-label">✅ Fully automated</div>
-                    <small>Google manages everything</small>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">✅ Low maintenance</div>
-                    <small>Hands-off approach</small>
-                </div>
-            </div>
-
-            <div class="highlight-box danger">
-                <h4>What Smart Campaigns LACK:</h4>
-                <ul>
-                    <li>❌ <strong>No keyword control</strong> (Google chooses keywords automatically)</li>
-                    <li>❌ <strong>No custom ad copy</strong> (limited customization)</li>
-                    <li>❌ <strong>No persona targeting</strong> (can't separate young adults vs. parents)</li>
-                    <li>❌ <strong>No search term visibility</strong> (can't see what people searched)</li>
-                    <li>❌ <strong>No bid control</strong> (can't adjust bids by performance)</li>
-                    <li>❌ <strong>No advanced optimizations</strong> (limited to Google's automation)</li>
-                </ul>
-                <p><strong>Why This Matters:</strong> Smart campaigns are designed for businesses like plumbers or pizza shops with simple, broad targeting needs. <strong>Acne treatment clinics require sophisticated targeting</strong> to reach the right audiences (young adults vs. parents of teens) with the right messaging.</p>
-            </div>
-
-            <h3>🚨 Conversion Tracking Issues</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Issue</th>
-                        <th>Impact</th>
-                        <th>Priority</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>0 conversions recorded despite 16 conversion actions configured</td>
-                        <td>Can't measure campaign success</td>
-                        <td><span class="badge critical">Critical</span></td>
-                    </tr>
-                    <tr>
-                        <td>Call tracking may not be working properly</td>
-                        <td>Missing phone lead data</td>
-                        <td><span class="badge critical">Critical</span></td>
-                    </tr>
-                    <tr>
-                        <td>Form conversions not set up</td>
-                        <td>Can't track online bookings</td>
-                        <td><span class="badge critical">Critical</span></td>
-                    </tr>
-                    <tr>
-                        <td>No micro-conversion tracking</td>
-                        <td>Can't optimize for engagement</td>
-                        <td><span class="badge high">High</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="personas">
-            <h2>👥 Customer Persona Analysis</h2>
-
-            <p>We developed <strong>two distinct customer personas</strong> based on research of your business, industry, and target demographics. These personas represent your primary audiences and require different targeting strategies.</p>
-
-            <div class="persona-card">
-                <h3>Persona #1: Sofia Ramirez - Young Adult Self-Motivated Buyer</h3>
-
-                <p><strong>Demographics:</strong> 26 years old, Marketing Coordinator, $52K-$58K income, Bilingual (English & Spanish), Lives in Downey, CA</p>
-
-                <h4>Pain Points</h4>
-                <ul>
-                    <li>Active acne + hyperpigmentation destroying professional confidence</li>
-                    <li>Frustrated with drugstore products that don't work</li>
-                    <li>Dermatologist visits were impersonal and temporary solutions</li>
-                    <li>Needs evening/weekend appointments (works 9-6)</li>
-                </ul>
-
-                <h4>Goals</h4>
-                <ul>
-                    <li>Clear skin before cousin's wedding (8 weeks)</li>
-                    <li>Regain confidence for video calls and photoshoots at work</li>
-                    <li>Find sustainable solution, not trial-and-error</li>
-                </ul>
-
-                <h4>Search Behavior</h4>
-                <div>
-                    <span class="badge medium">"acne treatment Downey CA"</span>
-                    <span class="badge medium">"medical grade acne treatment near me"</span>
-                    <span class="badge medium">"how to clear acne fast"</span>
-                    <span class="badge medium">"dermatologist Downey"</span>
-                </div>
-
-                <h4>Conversion Triggers</h4>
-                <ul>
-                    <li>✅ <strong>FREE consultation</strong> (removes risk)</li>
-                    <li>✅ <strong>Fast results</strong> ("2 weeks to see results")</li>
-                    <li>✅ <strong>Social proof</strong> (4.8/5 stars, before/afters)</li>
-                    <li>✅ <strong>Convenience</strong> (evening hours, online booking)</li>
-                </ul>
-
-                <p><strong>Decision Timeline:</strong> 1-3 weeks from awareness to booking</p>
-                <p><strong>Budget Allocation:</strong> <span class="badge success">60% of ad spend</span> (higher search volume)</p>
-            </div>
-
-            <div class="persona-card">
-                <h3>Persona #2: Maria Elena Gonzalez - Parent Seeking Teen Treatment</h3>
-
-                <p><strong>Demographics:</strong> 42 years old, Office Manager, $62K personal / $105K household, Spanish-dominant at home, Lives in Norwalk, CA (10 min from Downey)</p>
-
-                <h4>Pain Points</h4>
-                <ul>
-                    <li>Daughter Isabella (15) has severe acne, self-esteem plummeting</li>
-                    <li>Kaiser dermatologist has 4-month wait time</li>
-                    <li>Past treatments (antibiotics) failed and caused side effects</li>
-                    <li>Worried about permanent scarring</li>
-                    <li>Scared of Accutane</li>
-                </ul>
-
-                <h4>Goals</h4>
-                <ul>
-                    <li>Clear Isabella's acne before quinceañera (3 months)</li>
-                    <li>Prevent permanent scarring</li>
-                    <li>Find safe, gentle treatment (no harsh medications)</li>
-                    <li>Restore daughter's confidence and social engagement</li>
-                </ul>
-
-                <h4>Search Behavior</h4>
-                <div>
-                    <span class="badge medium">"teen acne treatment Downey"</span>
-                    <span class="badge medium">"acne doctor for teenagers"</span>
-                    <span class="badge medium">"my daughter has severe acne"</span>
-                    <span class="badge medium">"safe acne treatment for 15 year old"</span>
-                </div>
-
-                <h4>Conversion Triggers</h4>
-                <ul>
-                    <li>✅ <strong>Urgency addressed</strong> ("No 4-month wait, same-week appointments")</li>
-                    <li>✅ <strong>Safety reassurance</strong> ("Safe, gentle, no harsh medications")</li>
-                    <li>✅ <strong>Parent testimonials</strong> ("See what other moms are saying")</li>
-                    <li>✅ <strong>Payment plans</strong> (makes out-of-pocket affordable)</li>
-                    <li>✅ <strong>Bilingual staff</strong> (cultural comfort)</li>
-                </ul>
-
-                <p><strong>Decision Timeline:</strong> 2-4 weeks from awareness to booking</p>
-                <p><strong>Budget Allocation:</strong> <span class="badge success">40% of ad spend</span> (lower volume, higher LTV potential)</p>
-            </div>
-
-            <div class="highlight-box">
-                <h4>💡 Why Two Personas Matter</h4>
-                <p><strong>Different Searches = Different Keywords:</strong></p>
-                <ul>
-                    <li>Sofia searches: "acne treatment Downey"</li>
-                    <li>Maria Elena searches: "teen acne treatment Downey"</li>
-                </ul>
-                <p>If your campaign targets both with the same keywords, you're either showing the wrong ad to the right person (low conversion) or not showing up for important searches at all.</p>
-
-                <p><strong>Different Lifetime Value:</strong></p>
-                <ul>
-                    <li>Sofia LTV: $350-$650 over 12 months</li>
-                    <li>Maria Elena LTV: $1,500-$3,000+ over 12 months (family expansion + referrals)</li>
-                </ul>
             </div>
         </section>
 
-        <section id="gap-analysis">
-            <h2>⚖️ Gap Analysis: Current vs. Recommended Strategy</h2>
-
-            <table class="comparison-table">
-                <thead>
-                    <tr>
-                        <th>Element</th>
-                        <th>Current State</th>
-                        <th>Recommended Strategy</th>
-                        <th>Impact</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Campaign Type</strong></td>
-                        <td>Smart Campaign (automated)</td>
-                        <td>Manual Search Campaigns (2 persona-specific)</td>
-                        <td><span class="improvement-value">+300% control</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Targeting</strong></td>
-                        <td>Google's automated targeting</td>
-                        <td>Persona-based keywords + demographics</td>
-                        <td><span class="improvement-value">+200% relevance</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ad Copy</strong></td>
-                        <td>Generic Smart campaign ads</td>
-                        <td>Custom RSAs per persona (6-8 ads)</td>
-                        <td><span class="improvement-value">+150% CTR</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Keywords</strong></td>
-                        <td>Automated (unknown)</td>
-                        <td>50-60 carefully selected keywords</td>
-                        <td><span class="improvement-value">+250% precision</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Conversion Tracking</strong></td>
-                        <td>Call-only (0 conversions recorded)</td>
-                        <td>Forms + Calls + Micro-conversions</td>
-                        <td><span class="improvement-value">Measurable ROI</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Landing Pages</strong></td>
-                        <td>Unknown (single page likely)</td>
-                        <td>2 persona-specific pages</td>
-                        <td><span class="improvement-value">+80% conversion rate</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>CTR</strong></td>
-                        <td>1.26%</td>
-                        <td>4-6%</td>
-                        <td><span class="improvement-value">+317% to +476%</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Remarketing</strong></td>
-                        <td>None</td>
-                        <td>Display + Search remarketing</td>
-                        <td><span class="improvement-value">+20-30% conversions</span></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <h3>Performance Gap Projections ($1,500/month budget)</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Current (Smart Campaign)</th>
-                        <th>Projected (Manual Strategy)</th>
-                        <th>Improvement</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Monthly Impressions</td>
-                        <td>38,680</td>
-                        <td>8,000-13,000</td>
-                        <td>-67% (but MORE targeted)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>CTR</strong></td>
-                        <td>1.26%</td>
-                        <td>4-6%</td>
-                        <td><span class="improvement-value">+317% to +476%</span></td>
-                    </tr>
-                    <tr>
-                        <td>Monthly Clicks</td>
-                        <td>487</td>
-                        <td>320-780</td>
-                        <td><span class="improvement-value">+135% quality clicks</span></td>
-                    </tr>
-                    <tr>
-                        <td>CPC</td>
-                        <td>$0.49</td>
-                        <td>$4-$8</td>
-                        <td>Higher but MUCH more targeted</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Conversions</strong></td>
-                        <td>0</td>
-                        <td>30-60</td>
-                        <td><span class="improvement-value">+INFINITE (from 0!)</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>CPL</strong></td>
-                        <td>N/A</td>
-                        <td>$30-$60</td>
-                        <td><span class="improvement-value">Measurable ROI</span></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="highlight-box success">
-                <h4>Key Insight</h4>
-                <p>You'll get <strong>FEWER impressions</strong> but <strong>WAY MORE conversions</strong> because we're targeting the RIGHT people with the RIGHT message.</p>
+        <!-- Target Patients -->
+        <section class="section">
+            <div class="section-header">
+                👥 Who We'll Target
             </div>
-        </section>
+            <div class="section-content">
+                <p style="font-size: 1.1rem; color: var(--deep-teal-muted); margin-bottom: 30px;">We've identified two primary patient types that will drive your growth. Here's who we'll target and how:</p>
 
-        <section id="recommendations">
-            <h2>🚀 Strategic Recommendations</h2>
+                <div class="persona-grid">
+                    <!-- Persona 1: Sofia -->
+                    <div class="persona-card">
+                        <div class="persona-header">
+                            <div class="persona-icon">👩‍💼</div>
+                            <div class="persona-name">Sofia</div>
+                            <div class="persona-role">Young Adult (18-34)</div>
+                        </div>
 
-            <h3>Immediate Actions (Week 1-2)</h3>
-
-            <div class="roadmap">
-                <div class="roadmap-phase">
-                    <h4><span class="badge critical">Priority 1</span> Fix Conversion Tracking</h4>
-                    <p><strong>Current Problem:</strong> 0 conversions recorded despite 1,463 clicks</p>
-                    <p><strong>Solution:</strong></p>
-                    <ul>
-                        <li>Set up form conversion tracking for online consultation bookings</li>
-                        <li>Install Google Tag Manager on website</li>
-                        <li>Fix phone call tracking (verify number is clickable on mobile)</li>
-                        <li>Use call tracking numbers (different for mobile vs desktop)</li>
-                        <li>Set up micro-conversions (gallery views, pricing page views)</li>
-                    </ul>
-                    <p><strong>Expected Impact:</strong> Within 7 days, you'll start seeing conversion data enabling optimization and ROI measurement.</p>
-                </div>
-
-                <div class="roadmap-phase">
-                    <h4><span class="badge critical">Priority 2</span> Pause Smart Campaign, Launch Manual Search Campaigns</h4>
-                    <p><strong>Current Problem:</strong> Smart campaign provides no control, low CTR, no persona targeting</p>
-                    <p><strong>Solution:</strong></p>
-                    <ul>
-                        <li><strong>Campaign 1: Acne Treatment - Young Adults (Sofia)</strong>
+                        <div class="persona-detail">
+                            <h4>🎯 Who She Is</h4>
                             <ul>
-                                <li>Budget: $30/day (60% of total)</li>
-                                <li>Ad Groups: 3 (High-Intent Local, Problem-Aware, Branded)</li>
-                                <li>Keywords: 25-30 carefully selected</li>
-                                <li>Landing Page: Custom page for young adults</li>
+                                <li>26 years old, working professional</li>
+                                <li>Lives in Downey/Norwalk area</li>
+                                <li>Struggling with acne affecting confidence</li>
+                                <li>Ready to invest in real solution</li>
                             </ul>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>🔍 How She Searches</h4>
+                            <ul>
+                                <li>"acne treatment Downey"</li>
+                                <li>"acne doctor near me"</li>
+                                <li>"medical acne treatment"</li>
+                                <li>"how to clear acne fast"</li>
+                            </ul>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>💰 Budget Allocation</h4>
+                            <ul>
+                                <li><strong>$540/month (60%)</strong></li>
+                                <li>Expected: 12 consultations/month</li>
+                                <li>Cost per lead: ~$45</li>
+                            </ul>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>✅ What Converts Her</h4>
+                            <ul>
+                                <li>"Free consultation" removes barrier</li>
+                                <li>Fast results (2-4 weeks)</li>
+                                <li>Before/after photos</li>
+                                <li>Same-week appointments</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Persona 2: Maria Elena -->
+                    <div class="persona-card">
+                        <div class="persona-header">
+                            <div class="persona-icon">👩‍👧</div>
+                            <div class="persona-name">Maria Elena</div>
+                            <div class="persona-role">Parent (35-54)</div>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>🎯 Who She Is</h4>
+                            <ul>
+                                <li>42 years old, concerned mother</li>
+                                <li>Teen daughter with severe acne</li>
+                                <li>Frustrated with OTC products</li>
+                                <li>Willing to invest in daughter's confidence</li>
+                            </ul>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>🔍 How She Searches</h4>
+                            <ul>
+                                <li>"teen acne treatment Downey"</li>
+                                <li>"acne doctor for teenagers"</li>
+                                <li>"safe acne treatment for teens"</li>
+                                <li>"my daughter has severe acne"</li>
+                            </ul>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>💰 Budget Allocation</h4>
+                            <ul>
+                                <li><strong>$360/month (40%)</strong></li>
+                                <li>Expected: 6-7 consultations/month</li>
+                                <li>Cost per lead: ~$55</li>
+                            </ul>
+                        </div>
+
+                        <div class="persona-detail">
+                            <h4>✅ What Converts Her</h4>
+                            <ul>
+                                <li>Safety for teen patients</li>
+                                <li>"No 4-month wait" urgency</li>
+                                <li>Parent testimonials</li>
+                                <li>Payment plan options</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 30px;">
+                    <h3>🎯 Why Two Different Audiences?</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.8;">Each patient type searches differently and responds to different messages. Sofia wants fast results and convenience. Maria Elena wants safety and expertise. By creating separate campaigns for each, we show the right message to the right person at the right time—which dramatically increases your conversion rate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- What We Recommend -->
+        <section class="section">
+            <div class="section-header">
+                💡 What We Recommend
+            </div>
+            <div class="section-content">
+                <h3 style="color: var(--deep-teal); margin-bottom: 25px; font-size: 1.5rem;">The New Campaign Strategy</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Current Setup</th>
+                            <th>Recommended Setup</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Campaign Type</strong></td>
+                            <td>1 Smart Campaign (black box)</td>
+                            <td>2 Manual Search Campaigns (full control)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Daily Budget</strong></td>
+                            <td>$20/day (~$600/month)</td>
+                            <td>$30/day ($900/month)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conversion Tracking</strong></td>
+                            <td>❌ Not configured</td>
+                            <td>✅ Form fills + phone calls tracked</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Keyword Control</strong></td>
+                            <td>❌ Google decides automatically</td>
+                            <td>✅ Hand-picked keywords for each audience</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ad Copy</strong></td>
+                            <td>❌ Auto-generated</td>
+                            <td>✅ Custom messages for Sofia & Maria Elena</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Landing Pages</strong></td>
+                            <td>Generic website</td>
+                            <td>Custom pages matching each ad</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Location Targeting</strong></td>
+                            <td>Broad area</td>
+                            <td>Precise: Downey + 10-mile radius</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ad Schedule</strong></td>
+                            <td>24/7</td>
+                            <td>Peak hours (higher bid during business hours)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mobile Optimization</strong></td>
+                            <td>Same ads for all devices</td>
+                            <td>Click-to-call優化 for mobile (70% of traffic)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: var(--deep-teal); margin: 40px 0 25px; font-size: 1.5rem;">Expected Results with $30/Day Budget</h3>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">18-19</div>
+                        <div class="stat-label">Monthly Consultations</div>
+                        <div class="stat-sublabel">From 12 (Sofia) + 6-7 (Maria Elena)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$47</div>
+                        <div class="stat-label">Average Cost Per Lead</div>
+                        <div class="stat-sublabel">Competitive for medical services</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3-5%</div>
+                        <div class="stat-label">Target Click Rate</div>
+                        <div class="stat-sublabel">vs. 1.26% current</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Conversion Visibility</div>
+                        <div class="stat-sublabel">Track every consultation</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success" style="margin-top: 30px;">
+                    <h3>🎯 What Success Looks Like</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 15px;">In 90 days, you'll be able to log into your Google Ads account and see:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold;">✓</span>
+                            Exactly how many people called or filled out forms from your ads
                         </li>
-                        <li><strong>Campaign 2: Teen Acne Treatment - Parents (Maria Elena)</strong>
-                            <ul>
-                                <li>Budget: $20/day (40% of total)</li>
-                                <li>Ad Groups: 4 (Parent High-Intent, Problem-Aware, Safety, Branded)</li>
-                                <li>Keywords: 25-30 parent-specific</li>
-                                <li>Landing Page: Custom page for parents</li>
-                            </ul>
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold;">✓</span>
+                            Which keywords brought in the most patients
+                        </li>
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold;">✓</span>
+                            Which ads performed best so you can invest more in what works
+                        </li>
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold;">✓</span>
+                            Clear ROI: You spent $X and got Y new patients
                         </li>
                     </ul>
-                    <p><strong>Expected Impact:</strong> CTR improvement from 1.26% → 4-6% (3-5X increase), First conversions within 3-7 days</p>
                 </div>
+            </div>
+        </section>
 
-                <div class="roadmap-phase">
-                    <h4><span class="badge high">Priority 3</span> Create Persona-Specific Landing Pages</h4>
-                    <p><strong>Solution:</strong> Two custom landing pages tailored to each persona's needs</p>
-                    <ul>
-                        <li><strong>Page A (Young Adults):</strong> "Clear Your Acne in 2 Weeks - Guaranteed"
+        <!-- Implementation Timeline -->
+        <section class="section">
+            <div class="section-header">
+                📅 90-Day Implementation Plan
+            </div>
+            <div class="section-content">
+                <p style="font-size: 1.1rem; color: var(--deep-teal-muted); margin-bottom: 30px;">Here's exactly what happens and when:</p>
+
+                <div class="timeline">
+                    <!-- Days 1-14 -->
+                    <div class="timeline-item">
+                        <div class="timeline-phase">
+                            Days 1-14<br>
+                            <span style="font-size: 0.85rem; font-weight: 400;">Foundation</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>🔧 Setup & Launch</h3>
                             <ul>
-                                <li>Emphasis on speed, results, convenience</li>
-                                <li>Online booking prominent</li>
-                                <li>Before/afters of similar age/skin tone</li>
+                                <li><strong>Install conversion tracking</strong> - Track phone calls and form submissions</li>
+                                <li><strong>Build 2 new campaigns</strong> - One for Sofia, one for Maria Elena</li>
+                                <li><strong>Create custom ads</strong> - 3-5 ad variations per campaign with targeted messaging</li>
+                                <li><strong>Set up call tracking</strong> - Know which ads drive phone calls</li>
+                                <li><strong>Pause Smart Campaign</strong> - Redirect budget to new strategic campaigns</li>
+                                <li><strong>Launch campaigns</strong> - Start collecting data with $30/day budget</li>
                             </ul>
-                        </li>
-                        <li><strong>Page B (Parents):</strong> "Your Teen's Confidence Can't Wait"
+                            <div style="margin-top: 15px; padding: 15px; background: var(--soft-cream); border-radius: 8px;">
+                                <strong style="color: var(--deep-teal);">Expected:</strong> 4-6 consultations while learning phase completes
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Days 15-30 -->
+                    <div class="timeline-item">
+                        <div class="timeline-phase">
+                            Days 15-30<br>
+                            <span style="font-size: 0.85rem; font-weight: 400;">Optimization</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>📊 Data Collection & Initial Optimization</h3>
                             <ul>
-                                <li>Emphasis on safety, compassion, urgency</li>
-                                <li>Phone number prominent (parents prefer calling)</li>
-                                <li>Parent testimonials featured</li>
+                                <li><strong>Analyze search terms</strong> - See exactly what people searched before clicking</li>
+                                <li><strong>Add negative keywords</strong> - Block irrelevant searches (DIY, home remedies, etc.)</li>
+                                <li><strong>Identify top performers</strong> - Which ads and keywords convert best?</li>
+                                <li><strong>Adjust bids</strong> - Increase budget for winning keywords, decrease for underperformers</li>
+                                <li><strong>A/B test ad copy</strong> - Test different headlines and offers</li>
+                                <li><strong>Geographic analysis</strong> - Which cities respond best?</li>
                             </ul>
+                            <div style="margin-top: 15px; padding: 15px; background: var(--soft-cream); border-radius: 8px;">
+                                <strong style="color: var(--deep-teal);">Expected:</strong> 6-8 consultations as campaigns optimize
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Days 31-60 -->
+                    <div class="timeline-item">
+                        <div class="timeline-phase">
+                            Days 31-60<br>
+                            <span style="font-size: 0.85rem; font-weight: 400;">Scaling</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>📈 Scale What Works</h3>
+                            <ul>
+                                <li><strong>Double down on winners</strong> - Increase budget on best-performing campaigns</li>
+                                <li><strong>Expand keyword coverage</strong> - Add related high-intent keywords</li>
+                                <li><strong>Launch ad extensions</strong> - Call buttons, location, promotions, FAQ snippets</li>
+                                <li><strong>Implement dayparting</strong> - Bid higher during your peak consultation booking hours</li>
+                                <li><strong>Device optimization</strong> - Adjust bids based on mobile vs. desktop performance</li>
+                                <li><strong>Competitor analysis</strong> - Monitor what competitors are doing and respond</li>
+                            </ul>
+                            <div style="margin-top: 15px; padding: 15px; background: var(--soft-cream); border-radius: 8px;">
+                                <strong style="color: var(--deep-teal);">Expected:</strong> 10-12 consultations with improved efficiency
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Days 61-90 -->
+                    <div class="timeline-item">
+                        <div class="timeline-phase">
+                            Days 61-90<br>
+                            <span style="font-size: 0.85rem; font-weight: 400;">Maturity</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>🚀 Full Optimization & Expansion</h3>
+                            <ul>
+                                <li><strong>Achieve target volume</strong> - Consistent 18-19 consultations per month</li>
+                                <li><strong>Advanced bid strategies</strong> - Switch to Target CPA bidding for automation</li>
+                                <li><strong>Remarketing setup</strong> - Re-engage people who visited but didn't book</li>
+                                <li><strong>Seasonal promotions</strong> - Test special offers and promotions</li>
+                                <li><strong>Landing page optimization</strong> - Improve conversion rate from clicks to consultations</li>
+                                <li><strong>Quarterly review</strong> - Full performance analysis and next quarter strategy</li>
+                            </ul>
+                            <div style="margin-top: 15px; padding: 15px; background: linear-gradient(135deg, rgba(109,209,202,0.2) 0%, rgba(30,175,208,0.15) 100%); border-radius: 8px; border-left: 4px solid var(--mint-green);">
+                                <strong style="color: var(--deep-teal);">Expected:</strong> 18-19 consultations/month consistently 🎯
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investment & ROI -->
+        <section class="section">
+            <div class="section-header">
+                💰 Investment & Expected Return
+            </div>
+            <div class="section-content">
+                <h3 style="color: var(--deep-teal); margin-bottom: 25px; font-size: 1.5rem;">What This Costs & What You Get Back</h3>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">$900</div>
+                        <div class="stat-label">Monthly Ad Spend</div>
+                        <div class="stat-sublabel">$30/day × 30 days</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">18-19</div>
+                        <div class="stat-label">Monthly Consultations</div>
+                        <div class="stat-sublabel">Tracked and measurable</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$47</div>
+                        <div class="stat-label">Cost Per Consultation</div>
+                        <div class="stat-sublabel">$900 ÷ 19 consultations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5-6</div>
+                        <div class="stat-label">Actual Appointments</div>
+                        <div class="stat-sublabel">Assuming 30% show rate</div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--deep-teal); margin: 40px 0 25px; font-size: 1.5rem;">Conservative ROI Calculation</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Conservative Estimate</th>
+                            <th>Calculation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Monthly Consultations</strong></td>
+                            <td>18 consultations</td>
+                            <td>From campaign performance data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Show-Up Rate</strong></td>
+                            <td>30% (5-6 actual appointments)</td>
+                            <td>Industry standard for free consultations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conversion to Patient</strong></td>
+                            <td>60% (3-4 new patients)</td>
+                            <td>Conservative conversion from consultation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Average Patient Value</strong></td>
+                            <td>$900 (initial treatment)</td>
+                            <td>Conservative first treatment value</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monthly Revenue from Ads</strong></td>
+                            <td>$2,700 - $3,600</td>
+                            <td>3-4 patients × $900</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ad Spend</strong></td>
+                            <td>-$900</td>
+                            <td>$30/day budget</td>
+                        </tr>
+                        <tr style="background: linear-gradient(135deg, rgba(109,209,202,0.15) 0%, rgba(30,175,208,0.1) 100%);">
+                            <td><strong>Net Profit (First Visit Only)</strong></td>
+                            <td style="color: var(--deep-teal); font-weight: 700; font-size: 1.1rem;">$1,800 - $2,700</td>
+                            <td>200-300% ROI</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert alert-success" style="margin-top: 30px;">
+                    <h3>💎 The Real Value: Lifetime Patient Value</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 15px;">This calculation only includes the <strong>first visit</strong>. The true value is much higher when you consider:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold; font-size: 1.2rem;">→</span>
+                            <strong>Sofia</strong>: $350-$650 total value (multiple treatments over 3-6 months)
+                        </li>
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold; font-size: 1.2rem;">→</span>
+                            <strong>Maria Elena</strong>: $1,500-$3,000+ (daughter's full treatment + mom/dad/siblings)
+                        </li>
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold; font-size: 1.2rem;">→</span>
+                            <strong>Referrals</strong>: Happy patients refer friends and family
+                        </li>
+                        <li style="padding: 8px 0 8px 30px; position: relative; font-size: 1.05rem;">
+                            <span style="position: absolute; left: 0; color: var(--mint-green); font-weight: bold; font-size: 1.2rem;">→</span>
+                            <strong>Repeat business</strong>: Maintenance treatments and skincare products
                         </li>
                     </ul>
-                    <p><strong>Expected Impact:</strong> 50-100% increase in conversion rate vs. generic page</p>
+                    <p style="font-size: 1.1rem; margin-top: 20px; padding: 20px; background: var(--pure-white); border-radius: 8px; border-left: 4px solid var(--mint-green);">
+                        <strong style="color: var(--deep-teal);">True Monthly Value:</strong> With lifetime value factored in, your actual ROI is closer to <span class="highlight">400-600%</span> on your ad spend.
+                    </p>
                 </div>
-
-                <div class="roadmap-phase">
-                    <h4><span class="badge high">Priority 4</span> Implement Full Extension Suite</h4>
-                    <ul>
-                        <li>Sitelinks (4-6): Book Consultation, See Results, Read Reviews, Pricing</li>
-                        <li>Callouts (6-10): 40+ Years Experience, FREE Consultations, 4.8/5 Stars</li>
-                        <li>Structured Snippets: Services (Acne Treatment, Hyperpigmentation, Sensitive Skin)</li>
-                        <li>Review Extension: "4.8 stars from 150 reviews"</li>
-                    </ul>
-                    <p><strong>Expected Impact:</strong> +50% CTR, +40% ad real estate, better Quality Score</p>
-                </div>
-
-                <div class="roadmap-phase">
-                    <h4><span class="badge medium">Priority 5</span> Add 50+ Negative Keywords</h4>
-                    <p>Eliminate wasted spend on irrelevant searches:</p>
-                    <ul>
-                        <li>"diy acne treatment", "home remedy", "natural acne cure"</li>
-                        <li>"cheap dermatologist", "free acne treatment"</li>
-                        <li>"baby acne" (wrong age group)</li>
-                    </ul>
-                    <p><strong>Expected Impact:</strong> 15-20% budget savings, higher CTR</p>
-                </div>
-
-                <div class="roadmap-phase">
-                    <h4><span class="badge medium">Priority 6</span> Implement Dayparting (Ad Schedule)</h4>
-                    <p><strong>Sofia (Young Adult):</strong> Peak hours (bid +20%): 12-2pm lunch, 7-11pm evening</p>
-                    <p><strong>Maria Elena (Parent):</strong> Peak hours (bid +25%): 12-1:30pm lunch, 8-11pm after kids in bed</p>
-                    <p><strong>Expected Impact:</strong> 20-25% ROI improvement</p>
-                </div>
-            </div>
-
-            <h3>Medium-Term Expansion (Month 2-4)</h3>
-
-            <ul>
-                <li><strong>Launch Remarketing</strong> (Display + RLSA): Target website visitors who didn't convert (+20-30% conversions)</li>
-                <li><strong>Relaunch Corona Campaign</strong>: Test geographic expansion ($15-20/day budget)</li>
-                <li><strong>Test Performance Max</strong> (Month 4+): After gathering 30+ conversions from Search campaigns</li>
-            </ul>
-        </section>
-
-        <section id="roadmap">
-            <h2>🗓️ Implementation Roadmap</h2>
-
-            <h3>Phase 1: Foundation (Weeks 1-4) - CRITICAL</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Week</th>
-                        <th>Tasks</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Week 1</strong></td>
-                        <td>
-                            • Fix conversion tracking (forms + calls)<br>
-                            • Create 2 persona-specific landing pages
-                        </td>
-                        <td><span class="badge critical">Not Started</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 2</strong></td>
-                        <td>
-                            • Build Campaign 1 (Sofia - Young Adults)<br>
-                            • Build Campaign 2 (Maria Elena - Parents)<br>
-                            • Pause Smart campaign, launch new campaigns
-                        </td>
-                        <td><span class="badge critical">Not Started</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 3</strong></td>
-                        <td>
-                            • Add 50+ negative keywords<br>
-                            • Implement full extension suite
-                        </td>
-                        <td><span class="badge critical">Not Started</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 4</strong></td>
-                        <td>
-                            • Ad schedule (dayparting) implementation<br>
-                            • First optimization: pause low performers
-                        </td>
-                        <td><span class="badge critical">Not Started</span></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p><strong>Deliverable:</strong> 2 optimized campaigns, proper conversion tracking, first leads generated</p>
-
-            <h3>Phase 2: Optimization (Weeks 5-12)</h3>
-
-            <ul>
-                <li><strong>Week 5-8:</strong> Weekly search term analysis + negatives</li>
-                <li><strong>Week 6:</strong> Landing page A/B tests</li>
-                <li><strong>Week 8:</strong> Quality Score optimization</li>
-                <li><strong>Week 10:</strong> Geographic bid adjustments</li>
-                <li><strong>Week 12:</strong> Install remarketing tag</li>
-            </ul>
-
-            <h3>Phase 3: Expansion (Month 4-6)</h3>
-
-            <ul>
-                <li><strong>Month 4:</strong> Launch Display Remarketing + RLSA</li>
-                <li><strong>Month 5:</strong> Test Corona campaign relaunch</li>
-                <li><strong>Month 6:</strong> Performance Max campaign (if 30+ conversions)</li>
-            </ul>
-        </section>
-
-        <section id="roi">
-            <h2>💰 Financial Projections & ROI</h2>
-
-            <h3>Budget Recommendation: $1,500/Month ($50/day)</h3>
-
-            <p><strong>Why This Budget?</strong></p>
-            <ul>
-                <li>Allows proper testing of persona-based strategy</li>
-                <li>Competitive in local acne treatment market (CPC $4-$8)</li>
-                <li>Generates enough data for optimization (200-400 clicks/month)</li>
-                <li>Expected to deliver 30-60 consultations/month at target CPL</li>
-            </ul>
-
-            <h3>Projected Performance by Phase</h3>
-
-            <h4>Phase 1: Months 1-2 (Learning & Setup)</h4>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Month 1</th>
-                        <th>Month 2</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Budget</td>
-                        <td>$1,500</td>
-                        <td>$1,500</td>
-                    </tr>
-                    <tr>
-                        <td>Clicks</td>
-                        <td>320-500</td>
-                        <td>450-650</td>
-                    </tr>
-                    <tr>
-                        <td>CTR</td>
-                        <td>4.0-5.0%</td>
-                        <td>4.5-5.5%</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Consultations</strong></td>
-                        <td><strong>20-30</strong></td>
-                        <td><strong>30-40</strong></td>
-                    </tr>
-                    <tr>
-                        <td>CPL</td>
-                        <td>$50-$75</td>
-                        <td>$37.50-$50</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p><strong>Revenue Potential (Month 2):</strong></p>
-            <ul>
-                <li>Consultations: 30-40</li>
-                <li>Consultation → Treatment Rate: 50% (conservative)</li>
-                <li>Treatments Sold: 15-20</li>
-                <li>Average Treatment Revenue: $100-$150</li>
-                <li><strong>Monthly Revenue: $1,500-$3,000</strong></li>
-                <li><strong>ROI: 0% to +100%</strong> (break-even to 2X return)</li>
-            </ul>
-
-            <h4>Phase 2: Months 3-6 (Optimized & Scaling)</h4>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Month 3</th>
-                        <th>Month 4</th>
-                        <th>Month 5</th>
-                        <th>Month 6</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Budget</td>
-                        <td>$1,500</td>
-                        <td>$1,500</td>
-                        <td>$1,800</td>
-                        <td>$2,000</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Consultations</strong></td>
-                        <td><strong>35-50</strong></td>
-                        <td><strong>40-55</strong></td>
-                        <td><strong>50-65</strong></td>
-                        <td><strong>55-70</strong></td>
-                    </tr>
-                    <tr>
-                        <td>CPL</td>
-                        <td>$30-$43</td>
-                        <td>$27-$37.50</td>
-                        <td>$27.70-$36</td>
-                        <td>$28.60-$36.40</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p><strong>Revenue Potential (Month 6):</strong></p>
-            <ul>
-                <li>Consultations: 55-70</li>
-                <li>Treatment Rate: 60% (improved with optimizations)</li>
-                <li>Treatments Sold: 33-42</li>
-                <li><strong>Monthly Revenue: $3,300-$6,300</strong></li>
-                <li><strong>ROI: +65% to +215%</strong> (1.65X to 3.15X return)</li>
-            </ul>
-
-            <h3>ROI Summary: Current vs. Recommended</h3>
-
-            <div class="stat-grid">
-                <div class="stat-card">
-                    <div class="stat-label">Current State (90 Days)</div>
-                    <div class="stat-value">$717</div>
-                    <small>Spent with 0 conversions</small>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Projected (6 Months)</div>
-                    <div class="stat-value">$9,300</div>
-                    <small>Investment</small>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Expected Consultations</div>
-                    <div class="stat-value">230-320</div>
-                    <small>Total leads</small>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Expected Revenue</div>
-                    <div class="stat-value">$13.8K-$28.8K</div>
-                    <small>From treatments</small>
-                </div>
-            </div>
-
-            <div class="highlight-box success">
-                <h4>ROI: +48% to +210% (1.48X to 3.1X return)</h4>
-                <p><strong>Plus Additional Benefits:</strong></p>
-                <ul>
-                    <li>Remarketing audiences built (20-30% more conversions in Month 7+)</li>
-                    <li>Referral flywheel started (parents referring parents)</li>
-                    <li>Brand awareness in Downey/Norwalk area</li>
-                    <li>Measurable, data-driven optimization</li>
-                </ul>
             </div>
         </section>
 
-        <section id="next-steps">
-            <h2>✅ Next Steps</h2>
+        <!-- Why This Works -->
+        <section class="section">
+            <div class="section-header">
+                🎯 Why This Strategy Works
+            </div>
+            <div class="section-content">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
 
-            <h3>Three Options for Moving Forward</h3>
+                    <div style="padding: 25px; background: linear-gradient(135deg, rgba(109,209,202,0.1) 0%, rgba(30,175,208,0.05) 100%); border-radius: 12px; border-left: 4px solid var(--mint-green);">
+                        <h3 style="color: var(--deep-teal); margin-bottom: 15px; font-size: 1.3rem;">✅ Full Transparency</h3>
+                        <p style="line-height: 1.7;">You'll see exactly where every dollar goes and what results it generates. No more guessing if ads are working.</p>
+                    </div>
 
-            <div class="roadmap">
-                <div class="roadmap-phase">
-                    <h4><span class="badge success">Option A: Full Implementation</span> (RECOMMENDED)</h4>
-                    <ul>
-                        <li><strong>Budget:</strong> $1,500/month</li>
-                        <li><strong>Timeline:</strong> Start Week 1</li>
-                        <li><strong>Scope:</strong> All Phase 1 + Phase 2 tasks</li>
-                        <li><strong>Expected Results:</strong> 30-60 consultations/month by Month 2-3</li>
-                        <li><strong>Best For:</strong> Maximum results, fastest ROI</li>
-                    </ul>
-                </div>
+                    <div style="padding: 25px; background: linear-gradient(135deg, rgba(109,209,202,0.1) 0%, rgba(30,175,208,0.05) 100%); border-radius: 12px; border-left: 4px solid var(--mint-green);">
+                        <h3 style="color: var(--deep-teal); margin-bottom: 15px; font-size: 1.3rem;">🎯 Precise Targeting</h3>
+                        <p style="line-height: 1.7;">Instead of showing generic ads to everyone, we target young adults seeking treatment for themselves and parents seeking help for teens—with custom messages for each.</p>
+                    </div>
 
-                <div class="roadmap-phase">
-                    <h4><span class="badge medium">Option B: Conservative Start</span></h4>
-                    <ul>
-                        <li><strong>Budget:</strong> $750/month ($25/day)</li>
-                        <li><strong>Timeline:</strong> Start Week 1, scale up in Month 3</li>
-                        <li><strong>Scope:</strong> Phase 1 only, persona campaigns but lower budgets</li>
-                        <li><strong>Expected Results:</strong> 15-30 consultations/month</li>
-                        <li><strong>Best For:</strong> Testing the strategy with lower risk</li>
-                    </ul>
-                </div>
+                    <div style="padding: 25px; background: linear-gradient(135deg, rgba(109,209,202,0.1) 0%, rgba(30,175,208,0.05) 100%); border-radius: 12px; border-left: 4px solid var(--mint-green);">
+                        <h3 style="color: var(--deep-teal); margin-bottom: 15px; font-size: 1.3rem;">📊 Continuous Improvement</h3>
+                        <p style="line-height: 1.7;">Every week, we review what's working and what's not. We kill underperformers and invest more in winners. Your results get better over time.</p>
+                    </div>
 
-                <div class="roadmap-phase">
-                    <h4><span class="badge high">Option C: Smart Campaign Optimization Only</span></h4>
-                    <ul>
-                        <li><strong>Budget:</strong> Keep current $20/day</li>
-                        <li><strong>Timeline:</strong> 2-4 weeks</li>
-                        <li><strong>Scope:</strong> Fix conversion tracking + optimize Smart campaign settings</li>
-                        <li><strong>Expected Results:</strong> 5-15 consultations/month</li>
-                        <li><strong>Best For:</strong> Minimum investment, but also minimum results</li>
-                    </ul>
+                    <div style="padding: 25px; background: linear-gradient(135deg, rgba(109,209,202,0.1) 0%, rgba(30,175,208,0.05) 100%); border-radius: 12px; border-left: 4px solid var(--mint-green);">
+                        <h3 style="color: var(--deep-teal); margin-bottom: 15px; font-size: 1.3rem;">📱 Mobile-First</h3>
+                        <p style="line-height: 1.7;">70% of medical searches happen on mobile. We optimize for click-to-call so potential patients can reach you instantly.</p>
+                    </div>
+
+                    <div style="padding: 25px; background: linear-gradient(135deg, rgba(109,209,202,0.1) 0%, rgba(30,175,208,0.05) 100%); border-radius: 12px; border-left: 4px solid var(--mint-green);">
+                        <h3 style="color: var(--deep-teal); margin-bottom: 15px; font-size: 1.3rem;">🏆 Local Dominance</h3>
+                        <p style="line-height: 1.7;">We focus exclusively on Downey and surrounding areas where your practice serves. No wasted budget on people too far away to visit.</p>
+                    </div>
+
+                    <div style="padding: 25px; background: linear-gradient(135deg, rgba(109,209,202,0.1) 0%, rgba(30,175,208,0.05) 100%); border-radius: 12px; border-left: 4px solid var(--mint-green);">
+                        <h3 style="color: var(--deep-teal); margin-bottom: 15px; font-size: 1.3rem;">💡 Message-Market Fit</h3>
+                        <p style="line-height: 1.7;">The right message to the right person at the right time. Sofia sees ads about fast results and convenience. Maria Elena sees ads about safety and teen expertise.</p>
+                    </div>
+
                 </div>
             </div>
-
-            <div class="highlight-box">
-                <h4>Our Recommendation: Option A (Full Implementation)</h4>
-                <p>The data clearly shows the current approach isn't working, and incremental changes won't deliver the results you need. Full implementation provides maximum impact and fastest path to ROI.</p>
-            </div>
-
-            <h3>Required from Daisy MD Care</h3>
-
-            <p>To proceed, we need:</p>
-
-            <ol>
-                <li><strong>Website Access</strong> (for conversion tracking setup):
-                    <ul>
-                        <li>Google Tag Manager installation permissions</li>
-                        <li>Access to add tracking code to "Thank You" pages</li>
-                    </ul>
-                </li>
-                <li><strong>Content & Approval</strong>:
-                    <ul>
-                        <li>Logo (high-resolution)</li>
-                        <li>Before/After photos (with client permission/model releases)</li>
-                        <li>Testimonials (names, ages, quotes)</li>
-                        <li>Pricing information</li>
-                    </ul>
-                </li>
-                <li><strong>Decision on Budget & Timeline</strong>:
-                    <ul>
-                        <li>Approve budget (Option A, B, or C?)</li>
-                        <li>Confirm start date</li>
-                        <li>Identify point of contact</li>
-                    </ul>
-                </li>
-            </ol>
         </section>
 
+        <!-- CTA Section -->
         <div class="cta-section">
-            <h3>Ready to Transform Your Google Ads Results?</h3>
-            <p>Let's turn 0 conversions into 30-60+ qualified leads per month.</p>
-            <a href="mailto:hello@poppymarketing.com" class="cta-button">Schedule Strategy Call</a>
-            <a href="tel:+1234567890" class="cta-button">Call Us Now</a>
+            <h2>Ready to Get 18-19 Monthly Consultations?</h2>
+            <p>Let's transform your Google Ads from a black box into a predictable patient acquisition system.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
+                <a href="tel:+1234567890" class="btn btn-primary">📞 Schedule Strategy Call</a>
+                <a href="mailto:hello@poppymarketingandconsulting.com" class="btn btn-secondary">📧 Email Questions</a>
+            </div>
         </div>
+
     </div>
 
-    <div class="footer">
-        <p><strong>Prepared By:</strong> Poppy Marketing & Consulting</p>
-        <p>Google Ads Specialists | Customer ID: 3137565307</p>
-        <p>Report Date: November 3, 2025</p>
-    </div>
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 1.1rem; margin-bottom: 10px;"><strong>Prepared by Poppy Marketing & Consulting</strong></p>
+        <p>Transforming Google Ads into predictable patient acquisition systems</p>
+        <p style="margin-top: 20px; opacity: 0.8;">Report Date: November 3, 2025 | Analysis Period: 90 Days</p>
+    </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Print functionality
-        window.addEventListener('beforeprint', () => {
-            document.querySelector('nav').style.display = 'none';
-        });
-
-        window.addEventListener('afterprint', () => {
-            document.querySelector('nav').style.display = 'block';
-        });
-    </script>
 </body>
 </html>
